@@ -1,0 +1,360 @@
+"use strict";
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __generator = (this && this.__generator) || function (thisArg, body) {
+    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g;
+    return g = { next: verb(0), "throw": verb(1), "return": verb(2) }, typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
+    function verb(n) { return function (v) { return step([n, v]); }; }
+    function step(op) {
+        if (f) throw new TypeError("Generator is already executing.");
+        while (_) try {
+            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
+            if (y = 0, t) op = [op[0] & 2, t.value];
+            switch (op[0]) {
+                case 0: case 1: t = op; break;
+                case 4: _.label++; return { value: op[1], done: false };
+                case 5: _.label++; y = op[1]; op = [0]; continue;
+                case 7: op = _.ops.pop(); _.trys.pop(); continue;
+                default:
+                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
+                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
+                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
+                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
+                    if (t[2]) _.ops.pop();
+                    _.trys.pop(); continue;
+            }
+            op = body.call(thisArg, _);
+        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
+        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
+    }
+};
+var __spreadArrays = (this && this.__spreadArrays) || function () {
+    for (var s = 0, i = 0, il = arguments.length; i < il; i++) s += arguments[i].length;
+    for (var r = Array(s), k = 0, i = 0; i < il; i++)
+        for (var a = arguments[i], j = 0, jl = a.length; j < jl; j++, k++)
+            r[k] = a[j];
+    return r;
+};
+exports.__esModule = true;
+var react_1 = require("react");
+var card_1 = require("@/components/ui/card");
+var Icon_1 = require("@/components/elements/Icon");
+var utils_1 = require("@/lib/utils");
+var popover_1 = require("@/components/ui/popover");
+var button_1 = require("@/components/ui/button");
+var command_1 = require("@/components/ui/command");
+var scroll_area_1 = require("@/components/ui/scroll-area");
+var regionApiSlice_1 = require("@/lib/slice/api/regionApiSlice");
+var navigation_1 = require("next/navigation");
+var FormElements_1 = require("@/components/elements/FormElements");
+var projectApiSlice_1 = require("@/lib/slice/api/projectApiSlice");
+var hooks_1 = require("@/lib/hooks");
+var filterFormSlice_1 = require("@/lib/slice/filterFormSlice");
+var SearchBar_1 = require("@/components/elements/SearchBar");
+var Building = function (_a) {
+    var _b, _c, _d, _e, _f, _g, _h;
+    var className = _a.className, searchParams = _a.searchParams;
+    var _j = react_1["default"].useState([]), searchQueries = _j[0], setSearchQueries = _j[1];
+    var _k = react_1["default"].useState([]), regiondata = _k[0], setRegionData = _k[1];
+    var _l = react_1["default"].useState([]), regionName = _l[0], setRegionName = _l[1];
+    var _m = react_1["default"].useState([]), subRegion = _m[0], setSubRegion = _m[1];
+    var _o = react_1["default"].useState([]), subRegionName = _o[0], setSubRegionName = _o[1];
+    var _p = react_1["default"].useState([]), localition = _p[0], setLocalition = _p[1];
+    var _q = react_1["default"].useState(false), openRegion = _q[0], setOpenRegion = _q[1];
+    var _r = react_1["default"].useState(false), openSubRegion = _r[0], setOpenSubRegion = _r[1];
+    var _s = react_1["default"].useState(false), openLocality = _s[0], setOpenLocality = _s[1];
+    var _t = react_1["default"].useState([]), subRegions = _t[0], setSubRegions = _t[1];
+    var _u = react_1["default"].useState([]), localities = _u[0], setLocalities = _u[1];
+    var push = navigation_1.useRouter().push;
+    var router = navigation_1.useRouter();
+    var dispatch = hooks_1.useAppDispatch();
+    var params = navigation_1.useSearchParams();
+    var filters = {}; // Add index signature to allow indexing with a string
+    Array.from(params.entries()).forEach(function (_a) {
+        var key = _a[0], value = _a[1];
+        filters[key] = value.split(",");
+    });
+    var searchQuery = filters.searchQuery, region = filters.region, sub_region = filters.sub_region, locality = filters.locality;
+    react_1["default"].useEffect(function () {
+        setSearchQueries(function (prevState) {
+            return Array.isArray(searchQuery) ? searchQuery : prevState;
+        });
+        setRegionName(function (prevState) { return (Array.isArray(region) ? region : prevState); });
+        setSubRegionName(function (prevState) {
+            return Array.isArray(sub_region) ? sub_region : prevState;
+        });
+        setLocalition(function (prevState) {
+            return Array.isArray(locality) ? locality : prevState;
+        });
+    }, []);
+    //dropdown region data
+    var _v = regionApiSlice_1.useGetRegionsQuery({}), regions = _v.data, isRegionLoading = _v.isLoading;
+    var res = regions;
+    var regionsData = isRegionLoading
+        ? []
+        : regions && (res === null || res === void 0 ? void 0 : res.data) && ((_b = res === null || res === void 0 ? void 0 : res.data) === null || _b === void 0 ? void 0 : _b.length) > 0
+            ? res === null || res === void 0 ? void 0 : res.data : [];
+    var sortRegions = regionsData === null || regionsData === void 0 ? void 0 : regionsData.toSorted(function (a, b) {
+        return a.name.localeCompare(b.name);
+    });
+    var getSubRegions = regionApiSlice_1.useGetSubRegionsByRegionMutation()[0];
+    // Function to fetch listing data based on project ID
+    var fetchSubRegionData = react_1["default"].useCallback(function (regionId) { return __awaiter(void 0, void 0, void 0, function () {
+        var dataFilter, data;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    dataFilter = {
+                        regions: [regionId]
+                    };
+                    return [4 /*yield*/, getSubRegions(dataFilter)];
+                case 1:
+                    data = _a.sent();
+                    setSubRegions(data);
+                    return [2 /*return*/];
+            }
+        });
+    }); }, [getSubRegions]);
+    react_1["default"].useEffect(function () {
+        fetchSubRegionData(regiondata);
+    }, [regiondata, fetchSubRegionData]);
+    var subRes = subRegions;
+    var subRegionsData = subRegions && (subRes === null || subRes === void 0 ? void 0 : subRes.data) && ((_c = subRes === null || subRes === void 0 ? void 0 : subRes.data) === null || _c === void 0 ? void 0 : _c.length) > 0 ? subRes === null || subRes === void 0 ? void 0 : subRes.data : [];
+    var sortSubRegions = subRegionsData === null || subRegionsData === void 0 ? void 0 : subRegionsData.toSorted(function (a, b) {
+        return a.name.localeCompare(b.name);
+    });
+    var getLocalities = regionApiSlice_1.useGetLocalityBySubRegionMutation()[0];
+    // Function to fetch listing data based on project ID
+    var fetchLocalityData = react_1["default"].useCallback(function (subRegionId) { return __awaiter(void 0, void 0, void 0, function () {
+        var dataFilter, data;
+        return __generator(this, function (_a) {
+            switch (_a.label) {
+                case 0:
+                    dataFilter = {
+                        subRegions: [subRegionId]
+                    };
+                    return [4 /*yield*/, getLocalities(dataFilter)];
+                case 1:
+                    data = _a.sent();
+                    setLocalities(data);
+                    return [2 /*return*/];
+            }
+        });
+    }); }, [getLocalities]);
+    react_1["default"].useEffect(function () {
+        fetchLocalityData(subRegion);
+    }, [subRegion, fetchLocalityData]);
+    var localityRes = localities;
+    var localitiesData = localities && (localityRes === null || localityRes === void 0 ? void 0 : localityRes.data) && ((_d = localityRes === null || localityRes === void 0 ? void 0 : localityRes.data) === null || _d === void 0 ? void 0 : _d.length) > 0
+        ? localityRes === null || localityRes === void 0 ? void 0 : localityRes.data : [];
+    var sortLocalities = localitiesData === null || localitiesData === void 0 ? void 0 : localitiesData.toSorted(function (a, b) {
+        var _a, _b;
+        return (_a = a === null || a === void 0 ? void 0 : a.general_information) === null || _a === void 0 ? void 0 : _a.locality_name.localeCompare((_b = b === null || b === void 0 ? void 0 : b.general_information) === null || _b === void 0 ? void 0 : _b.locality_name);
+    });
+    var regionAvaialble = regionsData.map(function (item) {
+        return __assign(__assign({}, item), { checked: region === null || region === void 0 ? void 0 : region.includes(item._id) });
+    });
+    var getSubregions = regionApiSlice_1.useGetSubRegionsQuery({}).data;
+    var subRegionAvaialble = getSubregions && (getSubregions === null || getSubregions === void 0 ? void 0 : getSubregions.map(function (item) {
+        return __assign(__assign({}, item), { checked: sub_region === null || sub_region === void 0 ? void 0 : sub_region.includes(item._id) });
+    }));
+    var paramsNew = new URLSearchParams(params === null || params === void 0 ? void 0 : params.toString());
+    var handleRemoveFilter = function (id, key) {
+        var _a;
+        if (key === "searchQuery") {
+            setSearchQueries([]);
+        }
+        if (key === "region") {
+            setRegionName([]);
+        }
+        if (key === "sub_region") {
+            setSubRegionName([]);
+        }
+        if (key === "locality") {
+            setLocalition([]);
+        }
+        var newFilters = (_a = filters[key]) === null || _a === void 0 ? void 0 : _a.filter(function (item) { return item !== id; });
+        if (newFilters) {
+            if (newFilters.length === 0) {
+                paramsNew["delete"](key);
+            }
+            else {
+                paramsNew.set(key, newFilters.join(","));
+            }
+            push("?" + paramsNew.toString());
+        }
+    };
+    var singleFilter = localition.length > 0
+        ? localition
+        : subRegionName.length > 0
+            ? subRegionName
+            : regionName;
+    // Merge the arrays into one
+    var mergedArray = __spreadArrays(searchQueries, singleFilter);
+    var filterDataForCount = {
+        page: 1,
+        pageSize: 9,
+        project_names_localities_subRegions: mergedArray
+    };
+    var _w = projectApiSlice_1.useGetProjectsByFiltersQuery(filterDataForCount, { refetchOnMountOrArgChange: true }), Projects = _w.data, isLoading = _w.isLoading;
+    var totalResultCount = Projects !== undefined ? Projects.result_count : "";
+    // Search Query
+    var _x = react_1["default"].useState(""), inputValue = _x[0], setInputValue = _x[1];
+    var _y = projectApiSlice_1.useGetLocalitySearchQuery(inputValue), getProjects = _y.data, fetchingData = _y.isFetching, loadingData = _y.isLoading;
+    var projects = getProjects !== undefined ? getProjects.result : "";
+    react_1["default"].useEffect(function () {
+        var filterDataStore = {
+            page: 1,
+            pageSize: 9,
+            searchQuery: searchQueries ? searchQueries : undefined,
+            locality: localition ? localition : undefined,
+            region: regionName ? regionName : undefined,
+            sub_region: subRegionName ? subRegionName : undefined,
+            project_names_localities_subRegions: mergedArray
+                ? mergedArray
+                : undefined,
+            total_result: totalResultCount
+        };
+        dispatch(filterFormSlice_1.updateFilterData(filterDataStore));
+    }, [dispatch, totalResultCount]);
+    return (react_1["default"].createElement(react_1["default"].Fragment, null,
+        react_1["default"].createElement("div", { className: "mb-4 flex items-center" },
+            react_1["default"].createElement(FormElements_1.FormSearch, { searchParams: searchParams, keywords: projects, inputValue: inputValue, setInputValue: setInputValue, isLoading: loadingData, prefixIcon: true, onValueChange: function (value) { return setSearchQueries(value); } })),
+        react_1["default"].createElement("div", { className: "mt-3 flex w-full items-center gap-2 overflow-hidden pb-2" },
+            react_1["default"].createElement("div", { className: "flex w-full" },
+                react_1["default"].createElement(scroll_area_1.ScrollArea, { className: "max-w-xs whitespace-nowrap" },
+                    searchQueries &&
+                        (searchQueries === null || searchQueries === void 0 ? void 0 : searchQueries.length) > 0 &&
+                        searchQueries.map(function (item, index) { return (react_1["default"].createElement(SearchBar_1.FilterBadge, { key: index, name: item, _id: item, handleRemoveFilter: function () {
+                                return handleRemoveFilter(item, "searchQuery");
+                            }, filterKey: "searchQuery" })); }),
+                    region &&
+                        (region === null || region === void 0 ? void 0 : region.length) > 0 &&
+                        region.map(function (item, index) { return (react_1["default"].createElement(SearchBar_1.FilterBadge, { key: index, name: item, _id: item, handleRemoveFilter: function () { return handleRemoveFilter(item, "region"); }, filterKey: "region" })); }),
+                    sub_region &&
+                        (sub_region === null || sub_region === void 0 ? void 0 : sub_region.length) > 0 &&
+                        sub_region.map(function (item, index) { return (react_1["default"].createElement(SearchBar_1.FilterBadge, { key: index, name: item, _id: item, handleRemoveFilter: function () {
+                                return handleRemoveFilter(item, "sub_region");
+                            }, filterKey: "sub_region" })); }),
+                    locality &&
+                        (locality === null || locality === void 0 ? void 0 : locality.length) > 0 &&
+                        locality.map(function (item, index) { return (react_1["default"].createElement(SearchBar_1.FilterBadge, { key: index, name: item, _id: item, handleRemoveFilter: function () {
+                                return handleRemoveFilter(item, "locality");
+                            }, filterKey: "locality" })); }),
+                    react_1["default"].createElement(scroll_area_1.ScrollBar, { orientation: "horizontal" })))),
+        react_1["default"].createElement("div", { className: utils_1.cn("px-6 pt-2", className) },
+            react_1["default"].createElement(card_1.Card, { className: "p-5" },
+                react_1["default"].createElement("h3", { className: "mb-4 text-sm font-semibold uppercase" }, "Region"),
+                react_1["default"].createElement("div", { className: "flex flex-wrap gap-4" },
+                    react_1["default"].createElement(popover_1.Popover, { open: openRegion, onOpenChange: setOpenRegion },
+                        react_1["default"].createElement(popover_1.PopoverTrigger, { asChild: true },
+                            react_1["default"].createElement(button_1.Button, { type: "button", variant: "outline", role: "combobox", "aria-expanded": openRegion, className: "flex h-12 w-full items-center justify-between rounded-full shadow-none hover:rounded-full hover:bg-[#FAFAF9] hover:shadow-md" },
+                                isRegionLoading
+                                    ? "Loading.."
+                                    : region
+                                        ? sortRegions && ((_e = sortRegions === null || sortRegions === void 0 ? void 0 : sortRegions.find(function (reg) { return (reg === null || reg === void 0 ? void 0 : reg._id) === regiondata; })) === null || _e === void 0 ? void 0 : _e.name)
+                                        : "Region...",
+                                react_1["default"].createElement("div", { className: "flex items-center" },
+                                    regiondata && (react_1["default"].createElement(button_1.Button, { variant: "ghost", size: "icon", className: "hover:bg-transparent", onClick: function () {
+                                            setRegionData([]);
+                                            setRegionName([]);
+                                        } },
+                                        react_1["default"].createElement(Icon_1.Icon, { name: "LuX", className: "ml-2 h-4 w-4 shrink-0 opacity-50 hover:opacity-100" }))),
+                                    react_1["default"].createElement(Icon_1.Icon, { name: "LuChevronsUpDown", className: "ml-2 h-4 w-4 shrink-0 opacity-50" })))),
+                        react_1["default"].createElement(popover_1.PopoverContent, { className: "w-full p-0" },
+                            react_1["default"].createElement(command_1.Command, null,
+                                react_1["default"].createElement(command_1.CommandInput, { placeholder: "Search region..." }),
+                                react_1["default"].createElement(command_1.CommandEmpty, null, "No region found."),
+                                react_1["default"].createElement(command_1.CommandGroup, null,
+                                    react_1["default"].createElement(scroll_area_1.ScrollArea, { className: "h-36" }, sortRegions && (sortRegions === null || sortRegions === void 0 ? void 0 : sortRegions.map(function (reg, index) { return (react_1["default"].createElement(command_1.CommandItem, { key: index, value: reg && (reg === null || reg === void 0 ? void 0 : reg.name), onSelect: function () {
+                                            setRegionData(reg && (reg === null || reg === void 0 ? void 0 : reg._id));
+                                            setRegionName([reg && (reg === null || reg === void 0 ? void 0 : reg.name)]);
+                                            setOpenRegion(false);
+                                        } },
+                                        react_1["default"].createElement(Icon_1.Icon, { name: "LuCheck", className: utils_1.cn("mr-2 h-4 w-4", regiondata === (reg === null || reg === void 0 ? void 0 : reg._id)
+                                                ? "opacity-100"
+                                                : "opacity-0") }),
+                                        reg && (reg === null || reg === void 0 ? void 0 : reg.name))); }))))))))),
+            react_1["default"].createElement(card_1.Card, { className: "mt-3 p-5" },
+                react_1["default"].createElement("h3", { className: "mb-4 text-sm font-semibold uppercase" }, "Sub region"),
+                react_1["default"].createElement("div", { className: "flex flex-wrap gap-4" },
+                    react_1["default"].createElement(popover_1.Popover, { open: openSubRegion, onOpenChange: setOpenSubRegion },
+                        react_1["default"].createElement(popover_1.PopoverTrigger, { asChild: true },
+                            react_1["default"].createElement(button_1.Button, { type: "button", variant: "outline", role: "combobox", className: "flex h-12 w-full items-center justify-between rounded-full shadow-none hover:rounded-full hover:bg-[#FAFAF9] hover:shadow-md" },
+                                subRegion
+                                    ? (_f = sortSubRegions === null || sortSubRegions === void 0 ? void 0 : sortSubRegions.find(function (reg) { return (reg === null || reg === void 0 ? void 0 : reg._id) === subRegion; })) === null || _f === void 0 ? void 0 : _f.name : "Sub-region...",
+                                react_1["default"].createElement("div", { className: "flex items-center" },
+                                    subRegion && (react_1["default"].createElement(button_1.Button, { variant: "ghost", size: "icon", className: "hover:bg-transparent", onClick: function () {
+                                            setSubRegion([]);
+                                            setSubRegionName([]);
+                                        } },
+                                        react_1["default"].createElement(Icon_1.Icon, { name: "LuX", className: "ml-2 h-4 w-4 shrink-0 opacity-50 hover:opacity-100" }))),
+                                    react_1["default"].createElement(Icon_1.Icon, { name: "LuChevronsUpDown", className: "ml-2 h-4 w-4 shrink-0 opacity-50" })))),
+                        react_1["default"].createElement(popover_1.PopoverContent, { className: "w-full p-0" },
+                            react_1["default"].createElement(command_1.Command, null,
+                                react_1["default"].createElement(command_1.CommandInput, { placeholder: "Search sub region..." }),
+                                react_1["default"].createElement(command_1.CommandEmpty, null, "No sub region found."),
+                                react_1["default"].createElement(command_1.CommandGroup, null,
+                                    react_1["default"].createElement(scroll_area_1.ScrollArea, { className: "h-36" }, sortSubRegions && (sortSubRegions === null || sortSubRegions === void 0 ? void 0 : sortSubRegions.map(function (reg) { return (react_1["default"].createElement(command_1.CommandItem, { key: reg === null || reg === void 0 ? void 0 : reg._id, value: reg === null || reg === void 0 ? void 0 : reg.name, onSelect: function () {
+                                            setSubRegion(reg === null || reg === void 0 ? void 0 : reg._id);
+                                            setSubRegionName([reg === null || reg === void 0 ? void 0 : reg.name]);
+                                            setOpenSubRegion(false);
+                                        } },
+                                        react_1["default"].createElement(Icon_1.Icon, { name: "LuCheck", className: utils_1.cn("mr-2 h-4 w-4", subRegion === (reg === null || reg === void 0 ? void 0 : reg._id)
+                                                ? "opacity-100"
+                                                : "opacity-0") }), reg === null || reg === void 0 ? void 0 :
+                                        reg.name)); }))))))))),
+            react_1["default"].createElement(card_1.Card, { className: "mt-3 p-5" },
+                react_1["default"].createElement("h3", { className: "mb-4 text-sm font-semibold uppercase" }, "Locality"),
+                react_1["default"].createElement("div", { className: "flex flex-wrap gap-4" },
+                    react_1["default"].createElement(popover_1.Popover, { open: openLocality, onOpenChange: setOpenLocality },
+                        react_1["default"].createElement(popover_1.PopoverTrigger, { asChild: true },
+                            react_1["default"].createElement(button_1.Button, { type: "button", variant: "outline", role: "combobox", className: "flex h-12 w-full items-center justify-between rounded-full shadow-none hover:rounded-full hover:bg-[#FAFAF9] hover:shadow-md" },
+                                localition
+                                    ? sortLocalities && ((_h = (_g = sortLocalities === null || sortLocalities === void 0 ? void 0 : sortLocalities.find(function (reg) { var _a; return ((_a = reg === null || reg === void 0 ? void 0 : reg.general_information) === null || _a === void 0 ? void 0 : _a.locality_name) === localition; })) === null || _g === void 0 ? void 0 : _g.general_information) === null || _h === void 0 ? void 0 : _h.locality_name)
+                                    : "Locality...",
+                                react_1["default"].createElement("div", { className: "flex items-center" },
+                                    localition && (react_1["default"].createElement(button_1.Button, { variant: "ghost", size: "icon", className: "hover:bg-transparent", onClick: function () {
+                                            setLocalition([]);
+                                        } },
+                                        react_1["default"].createElement(Icon_1.Icon, { name: "LuX", className: "ml-2 h-4 w-4 shrink-0 opacity-50 hover:opacity-100" }))),
+                                    react_1["default"].createElement(Icon_1.Icon, { name: "LuChevronsUpDown", className: "ml-2 h-4 w-4 shrink-0 opacity-50" })))),
+                        react_1["default"].createElement(popover_1.PopoverContent, { className: "w-full p-0" },
+                            react_1["default"].createElement(command_1.Command, null,
+                                react_1["default"].createElement(command_1.CommandInput, { placeholder: "Search locality..." }),
+                                react_1["default"].createElement(command_1.CommandEmpty, null, "No locality found."),
+                                react_1["default"].createElement(command_1.CommandGroup, null,
+                                    react_1["default"].createElement(scroll_area_1.ScrollArea, { className: "h-36" }, sortLocalities && (sortLocalities === null || sortLocalities === void 0 ? void 0 : sortLocalities.map(function (reg) {
+                                        var _a, _b, _c;
+                                        return (react_1["default"].createElement(command_1.CommandItem, { key: reg === null || reg === void 0 ? void 0 : reg._id, value: (_a = reg === null || reg === void 0 ? void 0 : reg.general_information) === null || _a === void 0 ? void 0 : _a.locality_name, onSelect: function (currentValue) {
+                                                var _a;
+                                                setLocalition([
+                                                    (_a = reg === null || reg === void 0 ? void 0 : reg.general_information) === null || _a === void 0 ? void 0 : _a.locality_name,
+                                                ]);
+                                                setOpenLocality(false);
+                                            } },
+                                            react_1["default"].createElement(Icon_1.Icon, { name: "LuCheck", className: utils_1.cn("mr-2 h-4 w-4", localition === ((_b = reg === null || reg === void 0 ? void 0 : reg.general_information) === null || _b === void 0 ? void 0 : _b.locality_name)
+                                                    ? "opacity-100"
+                                                    : "opacity-0") }), (_c = reg === null || reg === void 0 ? void 0 : reg.general_information) === null || _c === void 0 ? void 0 :
+                                            _c.locality_name));
+                                    }))))))))))));
+};
+exports["default"] = Building;

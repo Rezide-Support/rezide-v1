@@ -1,0 +1,520 @@
+.offer-form {
+    margin-top: 2rem;
+    display: block;
+    position: relative;
+    padding: 1rem;
+}
+
+/* Steps */
+.form-list-steps {
+    position: relative;
+    display: flex;
+    background-color: #f1f5f7;
+    padding: 1rem;
+}
+
+.form-list-steps ul {
+    flex: 1;
+    display: flex;
+    position: relative;
+    gap: 0.5rem;
+}
+
+.form-list-steps ul li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    flex: 1 1 auto;
+}
+
+.form-list-steps ul li:last-child {
+    flex: 0 1 auto;
+}
+
+.form-list-steps ul li .step-number {
+    background-color: #fff;
+    color: var(--bs-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-radius: 50vmax;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 4px 10px;
+}
+
+.form-list-steps ul li.form-step-pending .step-number {
+    border: 1px solid var(--bs-primary);
+}
+
+.form-list-steps ul li.form-step-active .step-number {
+    background-color: var(--bs-primary);
+    color: #fff;
+}
+
+.form-list-steps ul li.form-step-complete .step-number {
+    background-color: var(--bs-accent);
+    color: #fff;
+}
+
+.form-list-steps ul li .step-title {
+    color: var(--bs-primary);
+    font-weight: 500;
+    flex: 0 0 auto;
+}
+
+.form-list-steps ul li.form-step-pending .step-title,
+.form-list-steps ul li.form-step-complete .step-title {
+    display: none;
+}
+
+.form-list-steps ul li .step-line {
+    display: block;
+    position: relative;
+    width: 25%;
+    height: 2px;
+    background-color: var(--bs-primary);
+    margin: auto;
+}
+
+/* Project Details */
+.offer-form .project-details {
+    display: grid;
+    position: relative;
+}
+
+.offer-form .project-details .project-img {
+    height: 100%;
+    object-fit: fill;
+    border-top-left-radius: 0.25rem;
+    border-bottom-left-radius: 0.25rem;
+}
+
+.offer-form .project-details .project-body {
+    padding: 1.25em 2em;
+}
+
+.offer-form .project-details .heading h4 {
+    color: #121212;
+}
+
+.offer-form .project-details .heading p {
+    font-size: 1rem;
+    color: #484848;
+}
+
+.offer-form .project-details .content {
+    display: grid;
+    row-gap: 1rem;
+}
+
+.offer-form .project-details .content .details {
+    display: flex;
+    gap: 1rem;
+}
+
+.offer-form .project-details .content .details>span {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #000;
+}
+
+.offer-form .project-details .content .details .trust-seal {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.offer-form .project-details .content .details .trust-seal span {
+    color: #42a54c;
+}
+
+.offer-form .project-details .content .landlords {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.875rem;
+    color: #484848;
+}
+
+/* Forms */
+form.form-steps .btn-outline-primary {
+    color: var(--bs-primary);
+    border-color: var(--bs-primary);
+}
+
+form.form-steps .btn-outline-primary:hover,
+form.form-steps .btn-outline-primary:active {
+    color: #fff;
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+}
+
+form.form-steps .btn-outline-primary:focus {
+    box-shadow: none !important;
+}
+
+form.form-steps .btn-check:checked+.btn-outline-primary {
+    color: #fff;
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+}
+
+form.form-steps {
+    position: relative;
+    margin-top: 2rem;
+}
+
+form.form-steps h4,
+form.form-steps p {
+    margin: 0;
+    padding: 0;
+}
+
+form.form-steps .form-group {
+    margin-bottom: 1rem;
+}
+
+form.form-steps fieldset {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    background-color: #fafafa;
+    padding: 1rem;
+}
+
+form.form-steps fieldset+fieldset {
+    margin-top: 1.5rem;
+}
+
+form.form-steps fieldset legend {
+    border-bottom: 1px solid #e5e5e5;
+    padding: 0 0 0.5rem;
+    font-size: 1rem;
+}
+
+form.form-steps fieldset legend~legend {
+    padding-top: 2rem;
+}
+
+form.form-steps h4 {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+form.form-steps label {
+    font-size: 0.75rem;
+}
+
+form.form-steps .form-group.required>label:after {
+    content: " *";
+}
+
+form.form-steps .form-group .input-group,
+form.form-steps .form-group .form-control,
+form.form-steps .form-group .form-select {
+    border: 1px solid var(--bs-primary);
+    border-radius: 0.5rem;
+}
+
+form.form-steps .form-group .readonly>* {
+    background-color: #f2f2f2;
+    pointer-events: none;
+}
+
+form.form-steps .form-group .input-group .input-group-text,
+form.form-steps .form-group .input-group .form-control {
+    font-size: 0.75rem;
+    border: none;
+    border-radius: 0.5rem;
+}
+
+form.form-steps .form-group .input-group .input-group-text {
+    padding-left: 0.5rem;
+    padding-right: 0.25rem;
+    background-color: #fff;
+    color: #6d6d6d;
+}
+
+form.form-steps .form-group .readonly .input-group-text {
+    background-color: #f2f2f2 !important;
+}
+
+form.form-steps .form-group .readonly .form-control {
+    pointer-events: none;
+}
+
+form.form-steps .form-group .input-group .form-control {
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+}
+
+form.form-steps .form-group .form-select,
+form.form-steps .form-group .form-control {
+    font-size: 0.75rem;
+}
+
+form.form-steps .escalation-year {
+    padding: 1rem 0 0;
+    border-top: 1px solid #d2d2d2;
+}
+
+form.form-steps #escalation-year-1 {
+    border-top-color: transparent;
+}
+
+/* Requests */
+#step-2 {
+    counter-reset: request;
+}
+
+form.form-steps #step-2 p {
+    margin: 1rem 0;
+}
+
+form.form-steps .request-counter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: 1px solid var(--bs-primary);
+    border-radius: 50vmax;
+    width: 1.5rem;
+    height: 1.5rem;
+    counter-increment: request;
+}
+
+form.form-steps .request-counter:before {
+    content: counter(request);
+}
+
+form.form-steps .request-list .input-group .btn-delete {
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+    background-color: #fff;
+    border-color: #fff;
+    border-top-right-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
+}
+
+form.form-steps .btn-delete svg {
+    stroke: #ff2825;
+    opacity: 0.65;
+    transition: opacity 0.25s ease-in-out;
+}
+
+form.form-steps .btn-delete:hover svg {
+    opacity: 1;
+}
+
+form.form-steps .request-info {
+    display: inline-block;
+    background-color: var(--bs-primary);
+    color: #fff;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50vmax;
+    text-align: center;
+    cursor: pointer;
+    margin-top: 0.25rem;
+}
+
+form.form-steps #add-request {
+    margin-top: 1rem;
+}
+
+form.form-steps .btn-primary,
+form.form-steps .btn-primary-outline {
+    font-weight: 500;
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    align-items: center;
+}
+
+form.form-steps .btn-primary-outline {
+    border-color: var(--bs-primary);
+    color: var(--bs-primary);
+}
+
+form.form-steps .btn-primary-outline:hover {
+    color: #fff;
+}
+
+form.form-steps #add-request button:hover svg {
+    stroke: #fff;
+    fill: #fff;
+}
+
+form.form-steps .empty-label {
+    display: flex;
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.tooltip {
+    all: unset;
+    background-color: #b0b0b0;
+    padding: 0.5rem;
+    opacity: 1;
+    border-radius: 0.5rem;
+}
+
+.tooltip .tooltip-inner {
+    all: unset;
+}
+
+.tooltip .tooltip-arrow:before {
+    border-bottom-color: #b0b0b0;
+}
+
+.tooltip .tooltip-inner {
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+
+/* Tenant */
+form.form-steps #step-3 #select-personal h3 {
+    font-size: 1rem;
+}
+
+form.form-steps #step-3 #signatories {
+    counter-reset: signatory-counter;
+}
+
+form.form-steps #step-3 .signatory h4 {
+    counter-increment: signatory-counter;
+}
+
+form.form-steps #step-3 .signatory h4::after {
+    content: " "counter(signatory-counter);
+}
+
+/* Review */
+/* form.form-steps .review-form .review-data > * {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+  justify-content: center;
+} */
+
+form.form-steps .review-form .review-data>.review-list+.review-list {
+    margin-top: 1em;
+}
+
+form.form-steps .review-form .review-data .head {
+    background: #f3f3f3;
+    padding: 1.5em;
+    display: flex;
+    /* justify-content: center; */
+    align-items: center;
+    border: 1px solid #eee;
+    /* width: 40%; */
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+}
+
+form.form-steps .review-form .review-data .details {
+    border: 1px solid #d9d9d9;
+    padding: 0.5em 1em;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: center;
+}
+
+form.form-steps .review-form .review-data .details>span+span:not(.status) {
+    margin-top: 0.75em;
+}
+
+form.form-steps .review-form .review-data .details .review-text ul {
+    padding-left: 1em;
+}
+
+form.form-steps .review-form .review-data .details .review-text ul li {
+    list-style-type: disc;
+}
+
+form.form-steps .review-form .review-data .details .heading {
+    font-weight: 600;
+}
+
+form.form-steps .review-form .review-data .details .data {
+    display: flex;
+    flex-direction: column;
+}
+
+form.form-steps .review-form .review-data .details .status {
+    font-size: 0.8125rem;
+    color: #fe6161;
+    /* margin-top: 1em; */
+}
+
+form.form-steps .review-form .review-data .details .status span {
+    font-weight: 500;
+}
+
+/* Terms */
+form.form-steps .review-info {
+    font-size: 1rem;
+    line-height: 1.5;
+    background-color: #f1f5f7;
+    padding: 1.5rem 1.25rem;
+    margin: 1rem 0;
+    color: #808080;
+}
+
+@media (min-width: 768px) {
+    .form-list-steps ul li .step-title {
+        font-size: 0.875rem;
+    }
+
+    .form-list-steps ul li.form-step-pending .step-title,
+    .form-list-steps ul li.form-step-complete .step-title {
+        display: block;
+    }
+}
+
+@media screen and (min-width: 992px) {
+    form.form-steps button {
+        font-size: 1rem;
+    }
+
+    form.form-steps fieldset legend {
+        border-bottom-color: transparent;
+        font-size: 1.25rem;
+    }
+
+    form.form-steps label {
+        font-size: 1rem;
+    }
+
+    form.form-steps .form-group .form-select,
+    form.form-steps .form-group .form-control,
+    form.form-steps .form-group .input-group .input-group-text,
+    form.form-steps .form-group .input-group .form-control {
+        font-size: 1rem;
+    }
+
+    form.form-steps .escalation-year {
+        border-top: 0;
+        border-left: 1px solid #d2d2d2;
+        padding-left: 1em;
+    }
+
+    form.form-steps #escalation-year-0 {
+        border-left-color: transparent;
+        padding-left: 0;
+    }
+
+    form.form-steps .review-form .review-data .head {
+        font-size: 1rem;
+    }
+}
+
+/* Seal the Deal */
+form.form-seal .form-step:not(#step-4, #step-5) .form-group>div * {
+    pointer-events: none;
+}

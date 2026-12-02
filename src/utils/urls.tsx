@@ -1,0 +1,1 @@
+export const photoBaseURL = "https://api.rezide.in/v1/admin/file/upload/";
